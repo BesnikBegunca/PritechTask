@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    {
+      "title": "Task1",
+      "description": "Run",
+      "completed": false,
+      "id": "nBPfFx0W744"
+    },
+    {
+      "title": "Task2",
+      "description": "Homework",
+      "completed": false,
+      "id": "i_02GiIEuoU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
