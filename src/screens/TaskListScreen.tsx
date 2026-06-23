@@ -14,7 +14,7 @@ type Task = {
   id: number;
   title: string;
   description: string;
-  completed: boolean;
+  iscompleted: boolean;
   createdAt: string;
 };
 
@@ -26,7 +26,6 @@ export default function App() {
 
   const API = "http://localhost:5144/api/Task";
 
-  // GET ALL TASKS
   const loadTasks = async () => {
     try {
       const res = await axios.get(API);
@@ -36,14 +35,13 @@ export default function App() {
     }
   };
 
-  // CREATE / UPDATE
   const handleSubmit = async () => {
     try {
       if (id === 0) {
         await axios.post(API, {
           title,
           description,
-          completed: false,
+          iscompleted: false,
         });
       } else {
         await axios.put(`${API}/${id}`, {
@@ -59,7 +57,6 @@ export default function App() {
     }
   };
 
-  // DELETE
   const deleteTask = async (taskId: number) => {
     try {
       await axios.delete(`${API}/${taskId}`);
@@ -69,24 +66,24 @@ export default function App() {
     }
   };
 
-  // PATCH COMPLETE
   const toggleCompleted = async (task: Task) => {
     try {
-      await axios.patch(`${API}/${task.id}`, !task.completed);
+      await axios.patch(`${API}/${task.id}`, {
+        isCompleted: !task.iscompleted,
+      });
+
       loadTasks();
     } catch (err) {
       console.log("Patch error", err);
     }
   };
 
-  // EDIT
   const editTask = (task: Task) => {
     setId(task.id);
     setTitle(task.title);
     setDescription(task.description);
   };
 
-  // CLEAR FORM
   const clearForm = () => {
     setId(0);
     setTitle("");
@@ -134,7 +131,7 @@ export default function App() {
             </Text>
 
             <Text>
-              Status: {item.completed ? "Done" : "Not Done"}
+              Status: {item.iscompleted ? "Done" : "Not Done"}
             </Text>
 
             <View style={styles.row}>
@@ -144,7 +141,7 @@ export default function App() {
 
               <TouchableOpacity onPress={() => toggleCompleted(item)}>
                 <Text style={styles.complete}>
-                  {item.completed ? "Undo" : "Complete"}
+                  {item.iscompleted ? "Undo" : "Complete"}
                 </Text>
               </TouchableOpacity>
 
