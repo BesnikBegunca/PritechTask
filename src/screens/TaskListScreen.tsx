@@ -24,7 +24,7 @@ export default function App() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
 
- const API = "http://192.168.1.32:3000/tasks";
+  const API = "http://localhost:5144/api/Task";
 
   // GET ALL TASKS
   const loadTasks = async () => {
@@ -69,6 +69,16 @@ export default function App() {
     }
   };
 
+  // PATCH COMPLETE
+  const toggleCompleted = async (task: Task) => {
+    try {
+      await axios.patch(`${API}/${task.id}`, !task.completed);
+      loadTasks();
+    } catch (err) {
+      console.log("Patch error", err);
+    }
+  };
+
   // EDIT
   const editTask = (task: Task) => {
     setId(task.id);
@@ -91,7 +101,6 @@ export default function App() {
     <View style={styles.container}>
       <Text style={styles.title}>Task CRUD</Text>
 
-      {/* FORM */}
       <TextInput
         placeholder="Title"
         value={title}
@@ -115,7 +124,6 @@ export default function App() {
         <Button title="Clear" onPress={clearForm} />
       </View>
 
-      {/* LIST */}
       <FlatList
         data={tasks}
         keyExtractor={(item) => item.id.toString()}
@@ -132,6 +140,12 @@ export default function App() {
             <View style={styles.row}>
               <TouchableOpacity onPress={() => editTask(item)}>
                 <Text style={styles.edit}>Edit</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={() => toggleCompleted(item)}>
+                <Text style={styles.complete}>
+                  {item.completed ? "Undo" : "Complete"}
+                </Text>
               </TouchableOpacity>
 
               <TouchableOpacity onPress={() => deleteTask(item.id)}>
@@ -180,6 +194,10 @@ const styles = StyleSheet.create({
   },
   edit: {
     color: "blue",
+    fontWeight: "bold",
+  },
+  complete: {
+    color: "green",
     fontWeight: "bold",
   },
   delete: {
